@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Planner Luna — Login</title>
+  <style>
+    :root{
+      --pink:#ffcfdf;
+      --pink-deep:#ff9ecb;
+      --brown-light:#f0d9cc;
+      --brown:#c99b86;
+      --accent:#d99a4a;
+      --card-shadow: 0 6px 18px rgba(0,0,0,0.08);
+      --glass: rgba(255,255,255,0.6);
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    body{
+      margin:0;
+      min-height:100vh;
+      background: linear-gradient(180deg, #fff5f8 0%, #fffaf6 100%);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:24px;
+      color:#3b2f2a;
+    }
+    .container{
+      width:100%;
+      max-width:1000px;
+      background:linear-gradient(180deg,var(--glass), rgba(255,255,255,0.85));
+      border-radius:14px;
+      box-shadow:var(--card-shadow);
+      overflow:hidden;
+    }
+    .top{
+      background: linear-gradient(90deg, var(--pink-deep), var(--pink));
+      padding:18px 22px;
+      display:flex;
+      align-items:center;
+      gap:12px;
+      border-bottom: 4px solid var(--brown);
+    }
+    .brand{
+      display:flex;align-items:center;gap:12px;
+    }
+    .logo{
+      width:56px;height:56px;border-radius:10px;
+      display:flex;align-items:center;justify-content:center;
+      background:linear-gradient(135deg,var(--brown-light),var(--brown));
+      box-shadow: 0 6px 12px rgba(0,0,0,0.08);
+    }
+    .brand h1{ margin:0;font-size:18px; font-weight:700; color:#3b2f2a; }
+    .brand p{ margin:0;font-size:12px; opacity:0.8; }
+    .content{
+      padding:28px;
+      display:flex;
+      gap:28px;
+      flex-wrap:wrap;
+      align-items:flex-start;
+      justify-content:space-between;
+    }
+    .card{
+      background: white;
+      border-radius:12px;
+      padding:18px;
+      box-shadow: var(--card-shadow);
+      flex:1 1 360px;
+    }
+    label{display:block;margin-bottom:6px;font-size:13px;font-weight:600;}
+    input[type="text"], input[type="password"]{
+      width:100%;
+      padding:10px 12px;
+      border-radius:8px;
+      border:1px solid #e6d8d3;
+      box-sizing:border-box;
+      font-size:14px;
+      outline:none;
+    }
+    .small{font-size:12px;color:#7a5b50;margin-top:8px}
+    .btn{
+      display:inline-block;
+      margin-top:12px;
+      padding:10px 14px;
+      border-radius:10px;
+      background: linear-gradient(90deg,var(--brown),var(--brown-light));
+      color:white;
+      font-weight:700;
+      border: none;
+      cursor:pointer;
+    }
+    .btn:active{transform:translateY(1px)}
+    .help{font-size:13px;color:#7a5b50}
+    .hidden{display:none}
+    .page{ padding:24px; }
+    .title-wrap{ display:flex;align-items:center;gap:16px;margin-bottom:18px; }
+    .crown{ width:60px;height:60px; display:flex;align-items:center;justify-content:center;
+      filter: drop-shadow(0 6px 12px rgba(0,0,0,0.12)); }
+    .rest-title{
+      font-size:34px;
+      font-weight:800;
+      letter-spacing:0.6px;
+      color:#3b2f2a;
+      position:relative;
+      padding:8px 12px;
+    }
+    .rest-title::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      border-radius:8px;
+      background:linear-gradient(90deg, rgba(217,154,74,0.12), rgba(255,206,223,0.06));
+      z-index:-2;
+    }
+    .glow{
+      text-shadow:0 0 12px rgba(81, 63, 35, 0.943),
+                  0 0 28px rgba(63, 47, 24, 0.18);
+      transition: all 0.45s ease;
+    }
+    .rest-title:hover .glow{ transform: translateY(-2px); }
+    table{
+      width:100%;
+      border-collapse:collapse;
+      font-size:14px;
+      background:linear-gradient(180deg, rgba(215, 140, 169, 0.967), rgb(232, 168, 194));
+      border-radius:12px;
+      overflow:hidden;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.04);
+    }
+    thead th{
+      background: linear-gradient(90deg,var(--pink-deep),var(--pink));
+      color:#53503d;
+      text-align:left;
+      padding:12px 14px;
+      font-weight:700;
+      border-bottom:1px solid rgba(0,0,0,0.06);
+    }
+    tbody td{
+      padding:12px 14px;
+      border-bottom:1px dashed rgba(0,0,0,0.04);
+      vertical-align:top;
+    }
+    tbody tr:nth-child(even){ background: rgba(240,217,204,0.4); }
+    .muted{ color:#8a6f64; font-size:13px; }
+    @media (max-width:760px){
+      .content{ padding:16px }
+      .rest-title{ font-size:22px }
+      .crown{ width:46px;height:46px }
+    }
+    .foot{ font-size:12px;color:#be98ac;margin-top:12px; text-align:center }
+  </style>
+</head>
+<body>
+  <div class="container" id="app">
+    <div class="top">
+      <div class="brand">
+        <div class="logo">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none">
+            <path d="M3 17l3-9 3 6 4-10 3 6 4-3 1 10H3z" fill="#d99a4a" opacity="0.95"/>
+          </svg>
+        </div>
+        <div>
+          <h1>Jadwal 7weeks Luna</h1>
+          <p>Private weekly planner</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- LOGIN PAGE -->
+    <div class="content" id="loginPage">
+      <div class="card" style="flex-basis:420px">
+        <h2 style="margin-top:0">Masuk ke Planner</h2>
+        <p class="help">Masukkan nama dan password anda🫧.</p>
+
+        <label for="name">Nama</label>
+        <input id="name" type="text" placeholder="Masukkan nama lengkap" autocomplete="off" />
+
+        <label for="pw" style="margin-top:12px">Password (angka)</label>
+        <input id="pw" type="password" placeholder="Masukkan password" />
+
+        <button class="btn" id="loginBtn">Masuk</button>
+        <p class="small" style="margin-top:10px">
+          Note: akses dapat terbuka bila nama yang dimasukan: <strong>"Luna Wangu"</strong>
+          dan password : <strong>2 angka dari 0</strong>.
+        </p>
+        <p id="err" style="color:#a74f4f;margin-top:8px;display:none"></p>
+      </div>
+    </div> <!-- ← BAGIAN INI DULU YANG HILANG -->
+
+    <!-- SCHEDULE PAGE -->
+    <div id="schedulePage" class="hidden">
+      <div class="page">
+        <div class="title-wrap">
+          <div class="crown">
+            <svg viewBox="0 0 64 64" width="56" height="56" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="g1" x1="0" x2="1">
+                  <stop offset="0" stop-color="#ffde9d"/>
+                  <stop offset="1" stop-color="#d99a4a"/>
+                </linearGradient>
+              </defs>
+              <path d="M6 46 L12 22 L22 34 L32 18 L42 34 L52 22 L58 46 Z" fill="url(#g1)" stroke="#b6762e" stroke-width="1.5"/>
+              <circle cx="22" cy="32" r="2.6" fill="#fff6e6"/>
+              <circle cx="32" cy="18" r="2.8" fill="#fff6e6"/>
+              <circle cx="42" cy="32" r="2.6" fill="#fff6e6"/>
+            </svg>
+          </div>
+          <div class="rest-title"><span class="glow">REST TO STUDY</span></div>
+        </div>
+
+        <!-- tabel jadwal -->
+        <section>
+         <table aria-label="Jadwal mingguan Luna">
+            <thead>
+              <tr>
+                <th style="width:12%">Hari</th>
+                <th style="width:18%">Waktu</th>
+                <th style="width:38%">Kegiatan (Kuliah / Praktikum / Lainnya)</th>
+                <th style="width:32%">Catatan / Kegiatan Tambahan</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- Monday -->
+              <tr>
+                <td rowspan="3"><strong>Senin</strong></td>
+                <td>10:10 – 11:50</td>
+                <td>Pemrograman Berorientasi Objek (@Lab IC)</td>
+                <td></td>
+              </tr>
+              <tr>
+                <td>13:00 – 15:00</td>
+                <td>Praktikum / ngerjain laporan</td>
+                <td></td>
+              </tr>
+              <tr>
+                <td>20:00 – 21:30</td>
+                <td>Review materi kuliah / coding kecil</td>
+                <td></td>
+              </tr>
+
+              <!-- Tuesday -->
+              <tr>
+                <td rowspan="3"><strong>Selasa</strong></td>
+                <td>10:10 – 11:50</td>
+                <td>Teknik Digital (@Lab ES)</td>
+                <td></td>
+              </tr>
+              <tr>
+                <td>13:00 – 15:30</td>
+                <td>Grafika Komputer & Animasi</td>
+                <td></td>
+              </tr>
+              <tr>
+                <td>19:30 – 21:30</td>
+                <td>Praktikum atau laporan</td>
+                <td></td>
+              </tr>
+
+              <!-- Wednesday -->
+              <tr>
+                <td rowspan="5"><strong>Rabu</strong></td>
+                <td>07:20 – 09:50</td>
+                <td>Pemrograman Web (@Lab SE)</td>
+                <td></td>
+              </tr>
+              <tr>
+                <td>10:10 – 11:50</td>
+                <td>Struktur Data (@Lab SAQ)</td>
+                <td></td>
+              </tr>
+              <tr>
+                <td>13:00 – 15:30</td>
+                <td>Basis Data (@Lab SE)</td>
+                <td></td>
+              </tr>
+              <tr>
+                <td>17:00 – 19:00</td>
+                <td>Latihan GP</td>
+                <td></td>
+              </tr>
+              <tr>
+                <td>20:30 – 21:30</td>
+                <td>Laporan ringan / review coding</td>
+                <td></td>
+              </tr>
+
+              <!-- Thursday -->
+              <tr>
+                <td rowspan="3"><strong>Kamis</strong></td>
+                <td>08:10 – 09:50</td>
+                <td>Sistem Operasi (Ruangan 111)</td>
+                <td></td>
+              </tr>
+              <tr>
+                <td>13:00 – 15:00</td>
+                <td>Praktikum / laporan</td>
+                <td></td>
+              </tr>
+              <tr>
+                <td>19:30 – 21:00</td>
+                <td>Belajar bebas / coding santai</td>
+                <td></td>
+              </tr>
+
+              <!-- Friday -->
+              <tr>
+                <td rowspan="5"><strong>Jumat</strong></td>
+                <td>08:10 – 09:50</td>
+                <td>Pemrosesan Data Terdistribusi (Ruangan 101)</td>
+                <td></td>
+              </tr>
+              <tr>
+                <td>10:10 – 11:50</td>
+                <td>Komunikasi Data (Ruangan 102)</td>
+                <td></td>
+              </tr>
+              <tr>
+                <td>13:00 – 14:40</td>
+                <td>Jaringan Komputer (@Lab ES)</td>
+                <td></td>
+              </tr>
+              <tr>
+                <td>17:00 – 19:00</td>
+                <td>Latihan GP</td>
+                <td></td>
+              </tr>
+              <tr>
+                <td>20:00 – 21:00</td>
+                <td>Ngerjain laporan ringan</td>
+                <td></td>
+              </tr>
+
+              <!-- Saturday -->
+              <tr>
+                <td rowspan="3"><strong>Sabtu</strong></td>
+                <td>09:00 – 11:30</td>
+                <td>Ngerjain laporan sisa minggu ini</td>
+                <td></td>
+              </tr>
+              <tr>
+                <td>13:00 – 15:00</td>
+                <td>Review coding / project pribadi</td>
+                <td></td>
+              </tr>
+              <tr>
+                <td>20:00 – 21:30</td>
+                <td>Me time / nonton / istirahat</td>
+                <td></td>
+              </tr>
+
+              <!-- Sunday -->
+              <tr>
+                <td><strong>Minggu</strong></td>
+                <td>—</td>
+                <td>Hari Istirahat</td>
+                <td class="muted">Opsional: Review materi / coding santai</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <p class="foot" style="margin-top:10px">Jumlah SKS (reference): 23 • Batas SKS: 24</p>
+        </section>
+
+        <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap">
+          <button class="btn" id="printBtn">Cetak / Simpan PDF</button>
+          <button class="btn" id="logoutBtn" style="background:linear-gradient(90deg,#d36e7a,#c99b86)">Keluar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+(function(){
+  const loginBtn = document.getElementById('loginBtn');
+  const nameInput = document.getElementById('name');
+  const pwInput = document.getElementById('pw');
+  const err = document.getElementById('err');
+  const loginPage = document.getElementById('loginPage');
+  const schedulePage = document.getElementById('schedulePage');
+  const logoutBtn = document.getElementById('logoutBtn');
+  const printBtn = document.getElementById('printBtn');
+
+  function showError(msg){
+    err.style.display = 'block';
+    err.textContent = msg;
+  }
+  function clearError(){
+    err.style.display = 'none';
+    err.textContent = '';
+  }
+
+  loginBtn.addEventListener('click', function(){
+    clearError();
+    const name = (nameInput.value || '').trim();
+    const pw = (pwInput.value || '').trim();
+    if(name !== 'Luna Wangu'){ showError('Nama salah.'); return; }
+    if(pw !== '2'){ showError('Password salah.'); return; }
+
+    loginPage.classList.add('hidden');
+    schedulePage.classList.remove('hidden');
+    sessionStorage.setItem('planner-logged','true');
+  });
+
+  if(sessionStorage.getItem('planner-logged') === 'true'){
+    loginPage.classList.add('hidden');
+    schedulePage.classList.remove('hidden');
+  }
+
+  logoutBtn.addEventListener('click', ()=>{
+    sessionStorage.removeItem('planner-logged');
+    schedulePage.classList.add('hidden');
+    loginPage.classList.remove('hidden');
+    nameInput.value=''; pwInput.value='';
+  });
+
+  printBtn.addEventListener('click', ()=> window.print());
+
+  [nameInput,pwInput].forEach(el=>{
+    el.addEventListener('keydown',e=>{
+      if(e.key==='Enter') loginBtn.click();
+    });
+  });
+})();
+</script>
+</body>
+</html>
